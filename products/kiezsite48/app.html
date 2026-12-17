@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KiezSite48 – Website-Check &amp; Vorschau</title>
+<meta name="description" content="KiezSite48: 60-Sekunden-Website-Check für lokale Betriebe und Vorschau-Generator für eine schnelle One-Page.">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+:root{--accent:#be123c;--accent-soft:#fdebef}
+.q{border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:0 0 .6rem;background:#fff}
+.q legend{font-weight:700;padding:0 .2rem}
+.q .opts{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:.3rem}
+.q .opts label{display:inline-flex;gap:.35rem;align-items:center;font-weight:500;margin:0}
+.gauge{font-size:3rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.rating{display:inline-block;font-weight:800;border-radius:999px;padding:.2rem .7rem;margin-left:.4rem;font-size:.9rem;vertical-align:middle}
+.rating.gut{background:#e8f6ee;color:#05603a}.rating.ausbaufähig{background:#fff4e0;color:#7a4500}.rating.dringend{background:#fdeceb;color:#7a1a12}.rating.offen{background:var(--bg);color:var(--muted)}
+.res-ja{color:var(--ok);font-weight:700}.res-teilweise{color:#8a5300;font-weight:700}.res-nein{color:var(--danger);font-weight:700}.res-unklar{color:var(--muted)}
+iframe.preview{width:100%;height:640px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.sticky{position:sticky;top:76px}
+@media(max-width:899px){.sticky{position:static}}
+body.printing-card main .wrap>*{display:none!important}
+body.printing-card main .wrap>#view-check{display:block!important}
+@media print{body.printing-card #view-check .app-grid>*:first-child{display:none!important}body.printing-card #audit-card{border:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">48</span>KiezSite48</a>
+  <nav class="main" aria-label="Hauptnavigation"><ul>
+    <li><a href="index.html">Start</a></li>
+    <li><a href="app.html" aria-current="page">Website-Check</a></li>
+    <li><a href="checkout.html">Pakete</a></li>
+  </ul></nav>
+  <span class="plan-pill" id="plan-pill">Kein Paket gewählt</span>
+</div></header>
+
+<main id="main" class="app-main"><div class="wrap">
+  <h1 class="sr-only">KiezSite48 Werkzeuge</h1>
+  <div class="tabs no-print" role="tablist" aria-label="Bereiche">
+    <button role="tab" id="tab-check" aria-controls="view-check" aria-selected="true">1. Website-Check</button>
+    <button role="tab" id="tab-site" aria-controls="view-site" aria-selected="false" tabindex="-1">2. Vorschau-Generator</button>
+    <button role="tab" id="tab-saved" aria-controls="view-saved" aria-selected="false" tabindex="-1">3. Gespeicherte Checks</button>
+  </div>
+
+  <!-- Website-Check -->
+  <section id="view-check" role="tabpanel" aria-labelledby="tab-check">
+    <div class="app-grid">
+      <form class="panel no-print" id="check-form" novalidate>
+        <h2>60-Sekunden-Website-Check</h2>
+        <p class="muted" style="margin-top:-.4rem">Öffne die Website auf deinem Smartphone und beantworte die Fragen. Es wird nichts automatisch abgerufen oder übertragen.</p>
+        <input type="hidden" id="c-id">
+        <div class="row">
+          <div class="field"><label for="c-name">Betrieb</label><input id="c-name" maxlength="80" placeholder="z. B. Malerbetrieb Beispiel"></div>
+          <div class="field"><label for="c-city">Ort</label><input id="c-city" maxlength="60"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="c-url">Website (optional)</label><input id="c-url" inputmode="url" placeholder="beispiel-betrieb.de"></div>
+          <div class="field"><label for="c-cat">Branche</label><select id="c-cat"><option value="handwerk">Handwerk</option><option value="praxis">Praxis</option><option value="gastro">Gastro / Café</option><option value="sonstiges">Sonstiges</option></select></div>
+        </div>
+        <div id="questions"></div>
+        <p id="c-error" class="neg" role="alert" style="min-height:1.2em;margin:.2rem 0"></p>
+        <div class="row">
+          <button class="btn" type="submit">Check speichern</button>
+          <button class="btn ghost" type="button" id="c-new">Neuer Check</button>
+        </div>
+      </form>
+      <div>
+        <section class="panel sticky" id="audit-card" aria-labelledby="h-card">
+          <h2 id="h-card">Audit-Karte</h2>
+          <p id="card-meta" class="muted" style="margin-top:-.5rem"></p>
+          <p><span class="gauge" id="card-score">–</span><span class="muted"> / 100</span> <span class="rating offen" id="card-rating">offen</span></p>
+          <p class="muted" id="card-answered" style="font-size:.88rem"></p>
+          <div id="card-result" aria-live="polite"></div>
+          <h3 style="font-size:1rem;margin:1rem 0 .4rem">Die 3 wichtigsten Verbesserungen</h3>
+          <ol id="card-fixes" style="padding-left:1.2rem;margin:0"></ol>
+          <p class="muted" style="font-size:.8rem;margin-top:1rem">Manuelle Selbsteinschätzung, keine technische Messung und keine Rechtsberatung. Erstellt mit KiezSite48.</p>
+          <div class="row no-print">
+            <button class="btn secondary" type="button" id="btn-print-card">Audit-Karte drucken / PDF</button>
+            <button class="btn secondary" type="button" id="btn-to-site">Vorschau für diesen Betrieb</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vorschau-Generator -->
+  <section id="view-site" role="tabpanel" aria-labelledby="tab-site" hidden>
+    <div class="app-grid">
+      <form class="panel" id="site-form" novalidate>
+        <h2>One-Page-Vorschau</h2>
+        <p class="muted" style="margin-top:-.4rem">Erzeugt eine statische, mobile One-Page ohne externe Schriften oder Tracker. Die Karte lädt erst nach Klick.</p>
+        <div class="row">
+          <div class="field"><label for="s-preset">Vorlage</label><select id="s-preset"><option value="handwerk">Handwerk</option><option value="praxis">Praxis</option><option value="gastro">Gastro / Café</option></select></div>
+          <div class="field" style="flex:0 1 120px"><label for="s-color">Farbe</label><input id="s-color" type="color" value="#1f4e79"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="s-name">Name des Betriebs</label><input id="s-name" maxlength="80"></div>
+          <div class="field"><label for="s-city">Ort</label><input id="s-city" maxlength="60"></div>
+        </div>
+        <div class="field"><label for="s-tagline">Überschrift (optional)</label><input id="s-tagline" maxlength="90" placeholder="Wird sonst aus der Vorlage übernommen"></div>
+        <div class="field"><label for="s-intro">Kurzer Einleitungstext (optional)</label><textarea id="s-intro" rows="2" maxlength="300"></textarea></div>
+        <div class="row">
+          <div class="field"><label for="s-phone">Telefon</label><input id="s-phone" type="tel" maxlength="30"></div>
+          <div class="field"><label for="s-email">E-Mail</label><input id="s-email" type="email" maxlength="80"></div>
+        </div>
+        <div class="field"><label for="s-address">Adresse</label><textarea id="s-address" rows="2" maxlength="160"></textarea></div>
+        <div class="row">
+          <div class="field"><label for="s-services">Leistungen (eine pro Zeile)</label><textarea id="s-services" rows="4"></textarea></div>
+          <div class="field"><label for="s-hours">Öffnungszeiten (z. B. „Mo–Fr: 8–17 Uhr“)</label><textarea id="s-hours" rows="4"></textarea></div>
+        </div>
+        <div class="field"><label for="s-impressum">Impressum-Text (vom Betrieb bereitzustellen)</label><textarea id="s-impressum" rows="3" placeholder="Leer lassen = [PLATZHALTER]"></textarea></div>
+        <p id="s-error" class="neg" role="alert" style="min-height:1.2em;margin:.2rem 0"></p>
+        <div class="row">
+          <button class="btn" type="button" id="btn-download">HTML herunterladen</button>
+          <button class="btn secondary" type="button" id="btn-open">In neuem Tab öffnen</button>
+        </div>
+      </form>
+      <section class="panel" aria-labelledby="h-prev">
+        <h2 id="h-prev">Live-Vorschau</h2>
+        <iframe class="preview" id="preview" title="Vorschau der generierten Website" sandbox="allow-scripts allow-popups"></iframe>
+      </section>
+    </div>
+  </section>
+
+  <!-- Gespeicherte Checks -->
+  <section id="view-saved" role="tabpanel" aria-labelledby="tab-saved" hidden>
+    <div class="panel">
+      <h2>Gespeicherte Checks</h2>
+      <div id="saved-table" class="table-scroll"></div>
+      <div class="row" style="margin-top:1rem">
+        <button class="btn secondary" type="button" id="btn-csv">Liste als CSV</button>
+        <button class="btn secondary" type="button" id="btn-json">Backup (JSON)</button>
+        <label class="btn secondary" for="import-json" style="margin:0">Backup laden<input id="import-json" type="file" accept=".json,application/json" class="sr-only"></label>
+        <button class="btn secondary" type="button" id="btn-demo">Fiktive Beispieldaten</button>
+        <button class="btn danger" type="button" id="btn-clear">Alles löschen</button>
+      </div>
+      <p class="muted" style="font-size:.88rem">Alle Daten bleiben lokal in deinem Browser (localStorage).</p>
+    </div>
+  </section>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <span>© 2026 KiezSite48 · Alle Rechte vorbehalten · Keine Rechtsberatung</span>
+  <span><a href="index.html#faq">FAQ</a> · Impressum: [PLATZHALTER]</span>
+</div></footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
