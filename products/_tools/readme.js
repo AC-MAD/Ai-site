@@ -6,7 +6,7 @@ const md = `# ${c.name} – ${c.claim}
 
 ${c.description}
 
-${c.disclaimer ? `> **Hinweis:** ${c.disclaimer}.\n\n` : ''}**Live:** https://ac-mad.github.io/${path.basename(dir)}/ · **App:** [app.html](https://ac-mad.github.io/${path.basename(dir)}/app.html) · **Demo-Checkout:** [checkout.html](https://ac-mad.github.io/${path.basename(dir)}/checkout.html)
+${c.disclaimer ? `> **Hinweis:** ${c.disclaimer}.\n\n` : ''}**Live:** https://www.chouifi.com/${path.basename(dir)}/ · **App:** [app.html](https://www.chouifi.com/${path.basename(dir)}/app.html) · **Demo-Checkout:** [checkout.html](https://www.chouifi.com/${path.basename(dir)}/checkout.html)
 
 ## Funktionen
 
