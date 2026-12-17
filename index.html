@@ -473,6 +473,8 @@
                 left: 21px;
             }
         }
+        html, body { overflow-x: hidden; }
+        canvas, img, svg { max-width: 100%; }
     </style>
 </head>
 <body>
@@ -492,8 +494,6 @@
             </a>
             <nav class="nav-links" aria-label="Main navigation">
                 <a href="#solutions">Lösungen</a>
-                <a href="#results">Ergebnisse</a>
-                <a href="#cases">Fallstudien</a>
                 <a href="#process">Prozess</a>
             </nav>
             <div class="nav-actions">
@@ -511,8 +511,6 @@
 
     <nav class="nav-links-mobile" id="mobile-nav-menu">
         <a href="#solutions">Lösungen</a>
-        <a href="#results">Ergebnisse</a>
-        <a href="#cases">Fallstudien</a>
         <a href="#process">Prozess</a>
     </nav>
 
@@ -547,60 +545,6 @@
                         <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
                         <h3>Natural Language Processing</h3>
                         <p>Implementieren Sie fortschrittliche Chatbots, Textanalysen und intelligente Dokumentenverarbeitung für eine bessere Kundeninteraktion.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="results" class="fade-in-up">
-            <div class="container">
-                <h2>Messbare Ergebnisse</h2>
-                <div class="results-grid">
-                    <div class="kpi-card fade-in-up">
-                        <div class="kpi-value" data-target="34">0%</div>
-                        <div class="kpi-label">Effizienzsteigerung</div>
-                        <div class="kpi-chart-container">
-                            <canvas class="kpi-chart" data-value="34" width="100" height="100"></canvas>
-                        </div>
-                    </div>
-                    <div class="kpi-card fade-in-up" style="transition-delay: 0.2s;">
-                        <div class="kpi-value" data-target="28">0%</div>
-                        <div class="kpi-label">Kostensenkung</div>
-                        <div class="kpi-chart-container">
-                            <canvas class="kpi-chart" data-value="28" width="100" height="100"></canvas>
-                        </div>
-                    </div>
-                    <div class="kpi-card fade-in-up" style="transition-delay: 0.4s;">
-                        <div class="kpi-value" data-target="42">0%</div>
-                        <div class="kpi-label">Produktivitätszuwachs</div>
-                        <div class="kpi-chart-container">
-                            <canvas class="kpi-chart" data-value="42" width="100" height="100"></canvas>
-                        </div>
-                    </div>
-                </div>
-                <p style="text-align: center; margin-top: 2rem; font-size: 0.9rem;">
-                    Quelle: <a href="#" target="_blank" rel="noopener noreferrer">Interne Analyse, aggregierte Kundendaten 2023-2024</a>
-                </p>
-            </div>
-        </section>
-
-        <section id="cases" class="fade-in-up">
-            <div class="container">
-                <h2>Aus der Praxis</h2>
-                <div class="cases-grid">
-                    <div class="case-card fade-in-up">
-                        <div class="case-content">
-                            <h3>Logistik-Optimierung</h3>
-                            <p>Ein führendes Logistikunternehmen reduzierte die Lieferzeiten um 18% durch KI-gestützte Routenplanung und Lagerverwaltung.</p>
-                            <button class="btn btn-secondary case-modal-trigger" data-case="logistics">Mehr anzeigen</button>
-                        </div>
-                    </div>
-                    <div class="case-card fade-in-up" style="transition-delay: 0.2s;">
-                        <div class="case-content">
-                            <h3>Finanz-Forecasting</h3>
-                            <p>Eine Investmentfirma verbesserte die Genauigkeit ihrer Marktprognosen um 25%, was zu signifikant höheren Renditen führte.</p>
-                            <button class="btn btn-secondary case-modal-trigger" data-case="finance">Mehr anzeigen</button>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -650,50 +594,22 @@
             </div>
             <p>Gegründet von <strong>Ayoub Chouifi</strong> — CEO & Founder.</p>
             <div class="social-links">
-                <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
-                <a href="#" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></a>
                 <a href="mailto:support@chouifi.com" aria-label="Email"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a>
             </div>
             <div class="footer-links">
-                <a href="#">Impressum</a>
-                <a href="#">Datenschutz</a>
+                <a href="impressum.html">Impressum</a>
+                <a href="datenschutz.html">Datenschutz</a>
             </div>
             <p class="copyright">&copy; <span id="copyright-year"></span> chouifi AI. Alle Rechte vorbehalten.</p>
         </div>
     </footer>
-
-    <div class="modal-overlay" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="modal-content">
-            <button class="modal-close-btn" id="modal-close-btn" aria-label="Close modal">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </button>
-            <div class="modal-body" id="modal-body">
-                <h3 id="modal-title">Case Study Details</h3>
-                <p id="modal-text">Details werden geladen...</p>
-            </div>
-        </div>
-    </div>
 
 
     <script>
     (() => {
         // Zentrales Datenobjekt für einfachen Austausch
         const DATA = {
-            kpis: {
-                efficiencyIncrease: 34,
-                costReduction: 28,
-                productivityBoost: 42,
-            },
-            caseStudies: {
-                logistics: {
-                    title: "Logistik-Optimierung für GlobalTrans",
-                    details: "Durch die Implementierung unseres KI-Systems 'PathFinder' konnte GlobalTrans seine Lieferketten in Echtzeit analysieren. Das System optimiert Routen basierend auf Verkehr, Wetter und Lieferprioritäten. Dies führte zu einer Reduzierung der durchschnittlichen Lieferzeit um 18% und einer Senkung der Treibstoffkosten um 12% im ersten Quartal. Die Kundenzufriedenheit stieg messbar an."
-                },
-                finance: {
-                    title: "Prädiktive Analysen für Alpha Investments",
-                    details: "Alpha Investments nutzte unser 'MarketMind' KI-Modell, um komplexe Marktdaten zu analysieren und hochpräzise Prognosen zu erstellen. Das Modell verarbeitet Nachrichten, soziale Medien und historische Daten, um Trends vorherzusagen. Die Genauigkeit der Vorhersagen verbesserte sich um 25%, was dem Unternehmen ermöglichte, sein Portfolio proaktiv anzupassen und die Rendite um 8% über dem Branchendurchschnitt zu steigern."
-                }
-            },
+
             themeColors: {
                 light: {
                     accent: '#C51A4A',
@@ -781,7 +697,7 @@
 
         // --- Modal ---
         const openModal = (caseKey) => {
-            const caseData = DATA.caseStudies[caseKey];
+            const caseData = (DATA.caseStudies || {})[caseKey];
             if (!caseData) return;
             modalTitle.textContent = caseData.title;
             modalText.textContent = caseData.details;
@@ -935,15 +851,17 @@
             caseTriggers.forEach(trigger => {
                 trigger.addEventListener('click', () => openModal(trigger.dataset.case));
             });
-            modalCloseBtn.addEventListener('click', closeModal);
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) closeModal();
-            });
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && modal.classList.contains('active')) {
-                    closeModal();
-                }
-            });
+            if (modal && modalCloseBtn) {
+                modalCloseBtn.addEventListener('click', closeModal);
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeModal();
+                });
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && modal.classList.contains('active')) {
+                        closeModal();
+                    }
+                });
+            }
             
             const observerOptions = {
                 root: null,
