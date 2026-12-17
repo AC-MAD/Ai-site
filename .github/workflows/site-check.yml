@@ -1,0 +1,26 @@
+# Site check: links, JS errors, accessibility (axe-core), mobile overflow.
+# Runs on every push and pull request. Uses free Actions minutes; no secrets needed.
+name: site-check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: site-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install checker (not committed to the repo)
+        run: |
+          npm install --no-save --no-package-lock playwright@1 axe-core@4
+          npx playwright install --with-deps chromium
+      - name: Check pages
+        run: node .github/scripts/check-site.mjs
